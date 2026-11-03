@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name infostud carica CSV
 // @namespace https://github.com/mauman/infostud-load-csv
-// @version 0.1.8.7
+// @version 0.1.8.8
 // @description  set the status of all students to "Rinuncia/Bocciato/Assente/Lode/voto"
 // @match https://stud.infostud.uniroma1.it/Sest/NuovaVerb/*
 // @copyright 2021, mauman
@@ -243,5 +243,33 @@ function processData(csvData, mode) {
   addDOMScriptNode(null, null, setCheckedToR);
   addDOMScriptNode(null, null, setUncheckedToR);
 
+  // -------------------------------------------------------------------------
+  // Sopprime il confirm() di vaiParametriMIO sui link "Avanti"/"Indietro".
+  //
+  // Il sito chiede: "Cambiando la pagina le eventuali selezioni effettuate
+  // andranno perse. Continuare?" - e naviga solo se si accetta.
+  //
+  // Va iniettato NEL MONDO DELLA PAGINA (dove vive vaiParametriMIO), non nel
+  // sandbox di Tampermonkey: per questo si usa addDOMScriptNode.
+  //
+  // Il codice e' passato come STRINGA e avvolto in una IIFE ( ... )(), perche'
+  // uno <script> il cui contenuto inizia con "function" verrebbe solo
+  // DEFINITO, non eseguito. La IIFE lo esegue subito.
+  //
+  // Si intercetta SOLO quel messaggio: ogni altro confirm() della pagina resta
+  // attivo, cosi' una futura conferma su un'azione distruttiva non viene
+  // accettata in automatico.
+  // -------------------------------------------------------------------------
+  addDOMScriptNode(
+    "(function () {" +
+    "  var orig = window.confirm;" +
+    "  window.confirm = function (msg) {" +
+    "    if (typeof msg === 'string' && msg.indexOf('Cambiando la pagina') !== -1) {" +
+    "      return true;" +
+    "    }" +
+    "    return orig.apply(window, arguments);" +
+    "  };" +
+    "})();"
+  );
 
 });
