@@ -20,4 +20,24 @@ so create a CSV file as:
 
 **NOTE:** you can select if students missing in the file should be ignored (default) or marked "A"bsent
 
+## Booking students that are not booked ("Prenota")
+
+On the booking page (appeals list → **Prenota**, i.e. `PrenotazioneEsame.jsp`) the script adds a
+*Book students from CSV* box. It uses the same CSV as above (only the first column, the matriculation, is used):
+
+1. Select the CSV file.
+2. Choose the course of study. **Auto** (default) tries each course listed on the page until the student is booked;
+   or pick one course explicitly.
+3. Click *Book the CSV students that are not booked yet*. The script lists the students it is about to book
+   and asks for confirmation (students already in the booked list are skipped).
+4. Infostud books one student per page load, so the page reloads after every student. Wait for the final summary
+   (booked / not booked). Click *Stop* to abort.
+
+The booking date is computed automatically as the latest date Infostud accepts for the appeal: the earliest of
+today, the end of the booking window and the end of the appeal (Infostud pre-fills today, which is rejected for
+past appeals). You can type a different `DD/MM/YYYY` date in the *Booking date* field. If Infostud answers "Insegnamento dell'appello appartenente a un corso diverso da quello di iscrizione… Inserire
+ugualmente la prenotazione?", the script **never confirms**: it clicks *Chiudi*, goes back to the booking page and
+tries the next course. Students that could not be booked in any course
+(e.g. wrong matriculation, not enrolled) are listed in the final summary.
+
 Enjoy!
