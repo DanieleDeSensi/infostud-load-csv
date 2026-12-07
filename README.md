@@ -28,10 +28,12 @@ On the booking page (appeals list → **Prenota**, i.e. `PrenotazioneEsame.jsp`)
 1. Select the CSV file.
 2. Choose the course of study. **Auto** (default) tries each course listed on the page until the student is booked;
    or pick one course explicitly.
-3. Click *Book the CSV students that are not booked yet*. The script lists the students it is about to book
-   and asks for confirmation (students already in the booked list are skipped).
-4. Infostud books one student per page load, so the page reloads after every student. Wait for the final summary
-   (booked / not booked). Click *Stop* to abort.
+3. Click *Book the CSV students that are not booked yet*. The script first reads the **whole** list of booked
+   students (Infostud shows it 30 at a time, so it pages through "Indietro"/"Avanti"), then lists the students it is
+   about to book and asks for confirmation. Students already booked, on any page, are skipped.
+4. Infostud books one student per page load, so the page reloads after every student. At the end the script reads
+   the booked list again and reports who is really booked, who is not, and any duplicate bookings.
+   Click *Stop* to abort.
 
 The booking date is computed automatically as the latest date Infostud accepts for the appeal: the earliest of
 today, the end of the booking window and the end of the appeal (Infostud pre-fills today, which is rejected for
