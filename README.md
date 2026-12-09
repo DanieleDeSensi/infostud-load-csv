@@ -1,4 +1,7 @@
 Enters verbalization data into the Sapienza Infostud crappy system, saving your time and mental health.
+
+
+
 Just add it through Tampermonkey, then select "Browse" and "Load CSV" in the UI.
 The csv format is the following:
 
@@ -21,3 +24,8 @@ so create a CSV file as:
 **NOTE:** you can select if students missing in the file should be ignored (default) or marked "A"bsent
 
 Enjoy!
+
+> [!CAUTION]
+> **Use at Your Own Risk**
+>
+> This software is provided "as is," without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. **You assume full responsibility and risk for the use of this software.** In no event shall the authors or copyright holders be liable for any claim, damages, data loss, system failure, or other liability arising from, out of, or in connection with the software or the use or other dealings in the software.
